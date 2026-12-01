@@ -134,6 +134,8 @@ footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;b
 .pbody ul{padding-left:20px;margin:0 0 14px}
 .pbody li{margin-bottom:8px;max-width:70ch}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.split.eqh{grid-template-columns:minmax(0,2.5fr) minmax(0,1.55fr)}
+@media(max-width:760px){.split.eqh{grid-template-columns:minmax(0,1fr)}}
 .pbody figure{margin:0}
 .pbody figure img{border-radius:4px;background:#fff;border:1px solid var(--line)}
 figcaption{font-size:14px;font-style:italic;color:var(--mute);margin-top:8px}
@@ -294,8 +296,8 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
   <div>
     <section data-t="Overview"><h2>Overview</h2>
       <p>Microneedle arrays are tiny needle structures, tens to hundreds of micrometres tall and spaced 300–500 µm apart, that painlessly pierce the skin to deliver drugs or sense biomarkers. To work as a sensor, the base of each needle is insulated with a passivation layer while the tip stays exposed. That exposed tip height sets the active sensing area, so it has to be uniform across every needle.</p>
-      <p>In the lab this layer was applied by hand in the cleanroom, which was slow and hard to repeat. My project was to automate it.</p>
-      <div class="split"><figure><img src="img/mp-mna.jpg" alt="Schematic of a microneedle array"><figcaption>Microneedle array: base, shaft and tip</figcaption></figure><figure><img src="img/mp-skin.jpg" alt="Microneedle array in skin"><figcaption>The array in skin, reaching the dermis</figcaption></figure></div>
+      <p>In the lab, this was done manually in the cleanroom, which is slow, prone to error and limits repeatability. My project was to automate it.</p>
+      <div class="split eqh"><figure><img src="img/mp-mna.jpg" alt="Schematic of a microneedle array"><figcaption>Microneedle array: base, shaft and tip. Made in BioRender.</figcaption></figure><figure><img src="img/mp-skin.jpg" alt="Microneedle array in skin"><figcaption>The array in skin, reaching the dermis. Made in BioRender.</figcaption></figure></div>
     </section>
     <section data-t="Objectives"><h2>Objectives</h2>
       <ul><li>Automate the passivation process for microneedle arrays.</li><li>Measure exposed tip height and compare automated and manual processes.</li><li>Identify the process variables that limit tip-height consistency.</li><li>Produce documented calibration and operation procedures so the system can be handed off.</li></ul>
@@ -319,7 +321,8 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
       <h3>The pivot: control the develop step instead</h3>
       <p>Looking at the manual process, the develop step is what actually sets the final exposed tip height, and by hand its volume, contact area and dwell time vary between arrays. So I kept the same three-axis stage, left SU-8 application manual, and automated develop and rinse:</p>
       <ul><li>The array is held face-down on a vacuum chuck and lowered into a fixed-dose developer well to a recorded depth and dwell time.</li><li>It then moves to a second station and dips into an IPA bath to rinse.</li><li>Immersion depth, dwell time and wetted area are all set in software, then the array goes to UV cure and hard bake.</li></ul>
-      <figure><img src="img/mp-flow.jpg" alt="Process flow comparing manual and automated passivation steps"><figcaption>Manual process flow (left) versus the semi-automated flow with controlled immersion and rinse</figcaption></figure>
+      <figure><img src="img/mp-manual-steps.jpg" alt="Manual process: 1 apply SU-8, 2 soft bake, 3 apply developer, 4 IPA rinse, 5 UV cure and hard bake"><figcaption>Manual process, step by step: apply SU-8, soft bake, apply developer, IPA rinse, then UV cure and hard bake</figcaption></figure>
+      <figure style="margin-top:20px;max-width:480px"><img src="img/mp-auto-steps.jpg" alt="Automated steps 3 and 4: array lowered into the developer well, then into the IPA bath"><figcaption>Automated steps 3 and 4: the array dips into the developer well, then moves to the IPA bath</figcaption></figure>
     </section>
     <section data-t="Results"><h2>Results</h2>
       <p>Exposed tip height was measured on a Thermo Scientific Phenom XL G2 desktop SEM, 8 needles per array, 3 arrays per process.</p>
@@ -520,7 +523,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
 <script>
 {
 const G={
-  mp:[["mp-system","Labeled full system: chuck, suction tube, developer and IPA dishes",0],["mp-sem-auto","SEM image, automated immersion",1],["mp-sem-manual","SEM image, manual process",1],["mp-drop-needle","Droplet formation on a 30G needle",0],["mp-drop-cap","Droplet formation on a microcapillary",0],["mp-flow","Manual vs semi-automated process flow",1],["mp-immersion","Automated steps 3 and 4: developer well, then IPA rinse",1]],
+  mp:[["mp-system","Labeled full system: chuck, suction tube, developer and IPA dishes",0],["mp-sem-auto","SEM image, automated immersion",1],["mp-sem-manual","SEM image, manual process",1],["mp-drop-needle","Droplet formation on a 30G needle",0],["mp-drop-cap","Droplet formation on a microcapillary",0],["mp-manual-steps","Manual process, step by step",1],["mp-auto-steps","Automated steps 3 and 4: developer well, then IPA bath",1]],
   rc:[["rc-final","Final integration: PCB, ESP32, motor driver and servo on the chassis",0],["rc-canopy","Final car with the repurposed canopy",0],["rc-ui","Browser control interface with throttle and steering joysticks",1],["rc-pcb-3d","Final PCB, 3D view",1],["rc-pcb-route","Final PCB routing",1],["rc-sch","Final PCB schematic",1],["rc-pcb-v1","First PCB iteration with the discrete H-bridge",1],["rc-metal","First metal detector prototype with hand-wound coil",0],["rc-block","Software block diagram",1],["rc-chassis","3D-printed chassis with steering servo",0],["rc-wheels","Wheel CAD for TPU printing",1]],
   cm:[["cmb-3d","3D render of the full board: six monitor channels around the host interface",1],["cmb-sch","Schematic of one BQ76952 monitor channel",1],["uav-board","Assembled board",0]]
 };
