@@ -11,10 +11,10 @@
 /* VOICE  quiet personal portfolio, a student engineer's own notebook rather than a product page
    IDEA   an engineering notebook: name on the cover, photos of the builds, then a ruled index of every project
    PICTURE a full-width strip of three project photos under the name, each captioned like a notebook figure
-   COLOUR white paper, black ink, one signal-orange accent for links and marks; night is the same notebook in a dark room
+   COLOUR white paper, black ink, one violet accent for links and marks; night is the same notebook in a dark room
    TYPE   Instrument Sans throughout, JetBrains Mono for dates and small labels in sentence case
    LAYOUT laptop: name and intro over a three-photo strip, ruled project index, then now / experience / skills; phone: one column, photos stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--card:light-dark(#ffffff,#161618);--ink:light-dark(#111111,#ededeb);--mute:light-dark(#62625f,#9d9d98);--line:light-dark(#e6e6e3,#2a2a2c);--acc:light-dark(#e8501a,#ff7a45);--navy:#141416;--trace:#ff8a5c;--grey:light-dark(#f3f3f1,#1d1d20)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--card:light-dark(#ffffff,#161618);--ink:light-dark(#111111,#ededeb);--mute:light-dark(#62625f,#9d9d98);--line:light-dark(#e6e6e3,#2a2a2c);--acc:light-dark(#6d28d9,#a78bfa);--navy:#141416;--trace:#b794ff;--grey:light-dark(#f3f3f1,#1d1d20)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -221,7 +221,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
     <div><b>SUAV</b><span>Electrical team: avionics integration and PCB support</span></div>
     <div><b>AUV</b><span>Electrical propulsion: thermal monitoring and power distribution</span></div>
     <div><b>Jade Tile</b><span>VP External: sponsorships and the club website</span></div>
-    <div><b>Co-op search</b><span>Looking for 12–16 month co-ops starting May 2027</span></div>
+    <div><b>Co-op search</b><span>Seeking 12–16 month co-ops and internships starting May 2027</span></div>
   </div>
 </div></section>
 
@@ -308,7 +308,6 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
       <li>Ran the bench testing and debugging loop: droplet inconsistency, nozzle clogging, misalignment and motion-to-valve timing.</li>
       <li>Designed a new fixture to hold the arrays and pivoted the mechanism from pneumatic dispensing to automated developer immersion.</li>
       <li>Imaged results on a desktop SEM, kept a daily lab log, wrote calibration and operation procedures, and presented the work at the Biomedical Undergraduate Research Symposium and the Alberta Biomedical Engineering Conference (AB BME).</li></ul>
-      <p class="mute">Co-authors: Ayan Joshi, Kazim Haider and Dr. Colin Dalton.</p>
     </section>
     <section data-t="Engineering process"><h2>Engineering process</h2>
       <h3>First approach: dispense SU-8 droplet by droplet</h3>
@@ -426,9 +425,9 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
     <section data-t="Architecture"><h2>Architecture</h2>
       <svg class="blk" viewBox="0 0 560 300" role="img" aria-label="Block diagram: six BQ76952 monitors connect through an I2C multiplexer to a Raspberry Pi">
         <g id="mons"></g>
-        <rect x="215" y="206" width="160" height="48" rx="3" fill="none" stroke="#ff8a5c" stroke-width="1.5"/><text x="295" y="236" text-anchor="middle" fill="#fff" font-weight="600">I²C multiplexer</text>
-        <rect x="415" y="206" width="125" height="48" rx="3" fill="#e8501a"/><text x="477" y="236" text-anchor="middle" fill="#fff" font-weight="600">Raspberry Pi</text>
-        <path d="M375 230 H415" stroke="#ff8a5c" stroke-width="2"/>
+        <rect x="215" y="206" width="160" height="48" rx="3" fill="none" stroke="#b794ff" stroke-width="1.5"/><text x="295" y="236" text-anchor="middle" fill="#fff" font-weight="600">I²C multiplexer</text>
+        <rect x="415" y="206" width="125" height="48" rx="3" fill="#6d28d9"/><text x="477" y="236" text-anchor="middle" fill="#fff" font-weight="600">Raspberry Pi</text>
+        <path d="M375 230 H415" stroke="#b794ff" stroke-width="2"/>
         <text x="20" y="284" fill="#8fa6c4" style="font-size:14px">12 cells + 2 thermistors per pack → BQ76952 ×6</text>
       </svg>
       <h3>Per-pack monitor channel</h3>
@@ -507,7 +506,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
 </main>
 
 <footer id="contact"><div class="wrap sec" style="padding-bottom:0">
-  <div class="sh"><h2>Say hi</h2><p>I'm looking for co-ops and internships of 12–16 months, starting May 2027. Email is the fastest way to reach me.</p></div>
+  <div class="sh"><h2>Say hi</h2><p>I'm seeking co-ops and internships of 12–16 months, starting May 2027. Email is the fastest way to reach me.</p></div>
   <a class="big" href="mailto:kailyn.chau@gmail.com">kailyn.chau@gmail.com</a>
   <div class="soc"><a class="ul" href="Kailyn_Chau_Resume.pdf">Resume</a><a class="ul" href="https://www.linkedin.com/in/kailyn-chau">LinkedIn</a><a class="ul" href="https://github.com/kailynchau">GitHub</a></div>
   <div class="bot"><span>© 2026 Kailyn Chau</span><span>Calgary, Alberta</span></div>
@@ -538,7 +537,7 @@ for(const idx of document.querySelectorAll('.idx')){
   idx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)secs[+b.dataset.n].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 }
 const mons=document.getElementById('mons');
-if(mons){let ln='',bx='';for(let i=0;i<6;i++){const x=20+(i%3)*180,y=22+Math.floor(i/3)*80,cx=x+(i<3?36:124);ln+=`<path d="M${cx} ${y+50} V190 H295 V206" fill="none" stroke="#ff8a5c" stroke-width="1.5" opacity=".8"/>`;bx+=`<rect x="${x}" y="${y}" width="160" height="50" rx="3" fill="#0e1b30" stroke="#2a3c58" stroke-width="1.5"/><text x="${x+80}" y="${y+31}" text-anchor="middle" fill="#dbe6f5">Pack ${i+1} · BQ76952</text>`;}mons.innerHTML=ln+bx;}
+if(mons){let ln='',bx='';for(let i=0;i<6;i++){const x=20+(i%3)*180,y=22+Math.floor(i/3)*80,cx=x+(i<3?36:124);ln+=`<path d="M${cx} ${y+50} V190 H295 V206" fill="none" stroke="#b794ff" stroke-width="1.5" opacity=".8"/>`;bx+=`<rect x="${x}" y="${y}" width="160" height="50" rx="3" fill="#0e1b30" stroke="#2a3c58" stroke-width="1.5"/><text x="${x+80}" y="${y+31}" text-anchor="middle" fill="#dbe6f5">Pack ${i+1} · BQ76952</text>`;}mons.innerHTML=ln+bx;}
 const th=document.getElementById('th');
 if(th){const lo=235,hi=255,p=v=>((v-lo)/(hi-lo)*100).toFixed(2);
   th.innerHTML=[["Automated",242.5,3.3,238.9,245.4],["Manual",249.0,3.7,246.8,253.3]].map(r=>`<div class="r"><b>${r[0]}</b><div class="lane"><div class="rng" style="left:${p(r[3])}%;width:${(p(r[4])-p(r[3])).toFixed(2)}%"></div><div class="dot" style="left:${p(r[1])}%"></div></div><span class="v">${r[1].toFixed(1)} ± ${r[2]} µm</span></div>`).join('');}
