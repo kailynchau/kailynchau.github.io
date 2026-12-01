@@ -106,6 +106,10 @@ footer .soc{display:flex;gap:24px;margin-top:28px}
 .cbtn{font:600 13px "Instrument Sans",Inter,sans-serif;min-height:32px;padding:0 12px;border-radius:3px;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-left:auto}
 .cbtn:hover{border-color:var(--acc);color:var(--acc)}
 .cmsg{font-size:13px;color:var(--acc)!important}
+.hp{display:none}
+.cstat{margin:4px 0 0;font-size:15px;min-height:1.5em}
+.cstat.ok{color:var(--acc)}
+.cstat.err{color:#c0392b}
 .cform{display:grid;gap:8px;align-content:start}
 .cform label{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;margin-top:10px}
 .cform input,.cform textarea{font:16px "Instrument Sans",Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px;width:100%}
@@ -217,9 +221,9 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
   </div>
 </header>
 <div class="wrap"><div class="strip">
-  <a class="shot" href="#microprinter"><div class="ph"><img src="img/mp-sem-auto.jpg" alt="SEM image of microneedles passivated by the automated system"></div><div class="cap"><b>Microneedle Passivation System</b><span class="mono">2026</span></div><span>Automated a cleanroom passivation step for microneedle sensors.</span></a>
-  <a class="shot" href="#rc-car"><div class="ph"><img src="img/rc-pcb-3d.jpg" alt="3D render of the RC car power PCB" style="background:#fff"></div><div class="cap"><b>Wireless RC Car</b><span class="mono">2026</span></div><span>Phone-controlled car with a power PCB I redesigned under deadline.</span></a>
-  <a class="shot" href="#cell-monitor"><div class="ph"><img src="img/cmb-3d.jpg" alt="3D render of the SUAV cell-monitoring board"></div><div class="cap"><b>UAV Cell-Monitoring PCB</b><span class="mono">2025–26</span></div><span>Battery telemetry board covering six 48 V packs for SUAV.</span></a>
+  <a class="shot" href="#microprinter"><div class="ph"><img src="img/mp-cover.jpg" alt="The automated passivation stage and an SEM image of passivated microneedles" style="object-position:center"></div><div class="cap"><b>Microneedle Passivation System</b><span class="mono">2026</span></div><span>Automated a cleanroom passivation step for microneedle sensors.</span></a>
+  <a class="shot" href="#rc-car"><div class="ph"><img src="img/rc-cover.jpg" alt="RC car power PCB and the ESP32 phone controller interface"></div><div class="cap"><b>Wireless RC Car</b><span class="mono">2026</span></div><span>Wi-Fi car driven from a phone, built around a custom ESP32 power PCB.</span></a>
+  <a class="shot" href="#cell-monitor"><div class="ph"><img src="img/cmb-cover.jpg" alt="3D render and schematic of the SUAV cell-monitoring board"></div><div class="cap"><b>UAV Cell-Monitoring PCB</b><span class="mono">2025–26</span></div><span>Battery telemetry board covering six 48 V packs for SUAV.</span></a>
 </div></div>
 
 <section class="sec" id="projects"><div class="wrap">
@@ -308,7 +312,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
     <div><p class="lead">A three-axis stage (nicknamed "the microprinter" in the lab) that replaced hand-applied developer with controlled immersion, so every needle ends up with the same exposed tip.</p>
     <div class="tags"><span class="tag">Ender 3 frame</span><span class="tag">SKR 1.3 + TMC2208</span><span class="tag">Marlin</span><span class="tag">Raspberry Pi</span><span class="tag">Python GUI</span><span class="tag">SU-8</span><span class="tag">SEM</span></div></div>
   </div>
-  <button class="hero-img" data-g="mp" data-i="0"><img src="img/mp-system.jpg" alt="Labeled full system: chuck, pneumatic suction tube, IPA dish and developer dish"></button>
+  <button class="hero-img" data-g="mp" data-i="0"><img src="img/mp-photo.jpg" alt="The automated microneedle passivation system on a modified 3D printer frame"></button>
   <div class="pstrip mono"><span>Project / 01</span><span>Dalton Lab · May – Aug 2026</span></div>
   <div class="facts"><div><b>25 / 5 µm</b><span>XY / Z step resolution</span></div><div><b>3.3 µm</b><span>Tip-height S.D., automated</span></div><div><b>3.7 µm</b><span>Tip-height S.D., manual</span></div><div><b>NSERC</b><span>USRA-funded project</span></div></div>
   <div class="pbody">
@@ -538,16 +542,16 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
         <li><a href="Kailyn_Chau_Resume.pdf">Resume ↗</a></li>
       </ul>
     </div>
-    <form class="cform" id="cform" action="https://formsubmit.co/kailyn.chau@gmail.com" method="POST">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://kailynchau.github.io/#thanks">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="449ea45d-1d42-4e9a-a07b-4d9877923129">
+      <input type="hidden" name="from_name" value="Portfolio contact form">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" required autocomplete="name">
       <label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" required autocomplete="email">
-      <label for="cf-subj">Subject</label><input id="cf-subj" name="_subject" type="text" required>
+      <label for="cf-subj">Subject</label><input id="cf-subj" name="subject" type="text" required>
       <label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="6" required></textarea>
-      <button type="submit" class="sbtn">Send message</button>
-      <p class="mute" id="thanks" hidden>Thanks, your message was sent. I'll get back to you soon.</p>
+      <button type="submit" class="sbtn" id="cf-send">Send message</button>
+      <p class="cstat" id="cf-status" role="status" aria-live="polite"></p>
     </form>
   </div>
   <div class="bot"><span>© 2026 Kailyn Chau</span><span>Calgary, Alberta</span></div>
@@ -563,7 +567,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
 <script>
 {
 const G={
-  mp:[["mp-system","Labeled full system: chuck, suction tube, developer and IPA dishes",0],["mp-sem-auto","SEM image, automated immersion",1],["mp-sem-manual","SEM image, manual process",1],["mp-drop-needle","Droplet formation on a 30G needle",0],["mp-drop-cap","Droplet formation on a microcapillary",0],["mp-manual-steps","Manual process, step by step",1],["mp-auto-steps","Automated steps 3 and 4: developer well, then IPA bath",1]],
+  mp:[["mp-photo","The full system on a modified Ender 3 frame",0],["mp-system","Labeled close-up: chuck, suction tube, developer and IPA dishes",0],["mp-sem-auto","SEM image, automated immersion",1],["mp-sem-manual","SEM image, manual process",1],["mp-drop-needle","Droplet formation on a 30G needle",0],["mp-drop-cap","Droplet formation on a microcapillary",0],["mp-manual-steps","Manual process, step by step",1],["mp-auto-steps","Automated steps 3 and 4: developer well, then IPA bath",1]],
   rc:[["rc-final","Final integration: PCB, ESP32, motor driver and servo on the chassis",0],["rc-canopy","Final car with the repurposed canopy",0],["rc-ui","Browser control interface with throttle and steering joysticks",1],["rc-pcb-3d","Final PCB, 3D view",1],["rc-pcb-route","Final PCB routing",1],["rc-sch","Final PCB schematic",1],["rc-pcb-v1","First PCB iteration with the discrete H-bridge",1],["rc-metal","First metal detector prototype with hand-wound coil",0],["rc-block","Software block diagram",1],["rc-chassis","3D-printed chassis with steering servo",0],["rc-wheels","Wheel CAD for TPU printing",1]],
   cm:[["cmb-3d","3D render of the full board: six monitor channels around the host interface",1],["cmb-sch","Schematic of one BQ76952 monitor channel",1],["uav-board","Assembled board",0]]
 };
@@ -584,7 +588,12 @@ if(th){const lo=235,hi=255,p=v=>((v-lo)/(hi-lo)*100).toFixed(2);
   th.innerHTML=[["Automated",242.5,3.3,238.9,245.4],["Manual",249.0,3.7,246.8,253.3]].map(r=>`<div class="r"><b>${r[0]}</b><div class="lane"><div class="rng" style="left:${p(r[3])}%;width:${(p(r[4])-p(r[3])).toFixed(2)}%"></div><div class="dot" style="left:${p(r[1])}%"></div></div><span class="v">${r[1].toFixed(1)} ± ${r[2]} µm</span></div>`).join('');}
 const ce=document.getElementById('copyEmail'),cm=document.getElementById('copyMsg');
 if(ce)ce.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('kailyn.chau@gmail.com');cm.textContent='Copied'}catch(e){cm.textContent='kailyn.chau@gmail.com'}setTimeout(()=>{cm.textContent=''},2500)});
-if(location.hash==='#thanks'){const t=document.getElementById('thanks');if(t){t.hidden=false;setTimeout(()=>document.getElementById('contact').scrollIntoView(),50)}}
+const cf=document.getElementById('cform'),cst=document.getElementById('cf-status'),csb=document.getElementById('cf-send');
+if(cf)cf.addEventListener('submit',async e=>{e.preventDefault();cst.className='cstat';cst.textContent='Sending…';csb.disabled=true;
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(cf)))});const j=await r.json();
+    if(j.success){cst.className='cstat ok';cst.textContent='Thanks, your message was sent. I\'ll get back to you soon.';cf.reset()}else{throw new Error(j.message||'failed')}}
+  catch(err){cst.className='cstat err';cst.textContent='Something went wrong. Please email me at kailyn.chau@gmail.com instead.'}
+  csb.disabled=false});
 const show=()=>{
   const h=location.hash.slice(1);
   const v=views.includes(h)?h:"home";
