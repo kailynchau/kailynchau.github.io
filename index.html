@@ -81,6 +81,8 @@ nav.top a.l:hover{color:var(--ink)}
 .tl ul{margin:12px 0 0;padding-left:18px}
 .tl li{margin-bottom:8px;max-width:72ch}
 .when{color:var(--mute);white-space:nowrap}
+.grp{color:var(--acc);font-weight:500;font-size:13px;margin:36px 0 12px}
+.grp:first-of-type{margin-top:0}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .sk h3{font-size:17px;margin-bottom:14px}
 .sk .tags+h3{margin-top:26px}
@@ -95,6 +97,15 @@ footer .big:hover{color:var(--acc)}
 footer .soc{display:flex;gap:24px;margin-top:28px}
 footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-block:22px;color:var(--mute);font-size:14px;margin-top:56px}
 .btn{display:inline-flex;align-items:center;min-height:44px}
+.lbhero{background:#12362e;color:#e7f2ec;border-radius:3px;padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px);display:grid;gap:28px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr) auto);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.flow div{border:1px solid #2f6152;border-radius:3px;padding:16px;background:#0e2b24;min-height:96px}
+.flow b{display:block;font-weight:600;font-size:17px;color:#fff}
+.flow span{font-size:14px;color:#a9c8bb}
+.flow i{font-style:normal;color:#7fd1a8;font-size:20px}
+.lblink{color:#fff;font-weight:600;justify-self:start}
+.lblink:hover{color:#7fd1a8}
+@media(max-width:980px){.flow{grid-template-columns:minmax(0,1fr)}.flow i{display:none}.flow div{min-height:0}}
 /* case study pages */
 .crumb{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none;color:var(--mute);min-height:44px;margin-top:28px}
 .crumb:hover{color:var(--ink)}
@@ -189,15 +200,15 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
 </div></div>
 
 <section class="sec" id="projects"><div class="wrap">
-  <div class="sh"><h2>Projects</h2><p>Everything I've built so far. The first three have full write-ups.</p></div>
+  <div class="sh"><h2>Projects</h2><p>Everything I've built so far. The ones marked “Read” have full write-ups.</p></div>
   <div class="ix">
     <a class="r" href="#microprinter"><span class="yr mono">2026</span><span class="t"><b>Microneedle Passivation System</b><span>Three-axis stage that automates microneedle passivation with controlled developer immersion, matching manual consistency.</span></span><span class="k">Research · Dalton Lab</span><span class="go">Read →</span></a>
-    <a class="r" href="#rc-car"><span class="yr mono">2026</span><span class="t"><b>Wireless RC Car</b><span>ESP32 Wi-Fi joystick control, a custom 5 V power PCB, an LC metal detector, and a motor driver redesign ten days out.</span></span><span class="k">Embedded · ENEL 300 lead</span><span class="go">Read →</span></a>
+    <a class="r" href="#rc-car"><span class="yr mono">2026</span><span class="t"><b>Wireless RC Car</b><span>ESP32 Wi-Fi joystick control, a custom 5 V power PCB, an LC metal detector, and a motor driver redesign ten days out.</span></span><span class="k">Embedded · Electrical lead</span><span class="go">Read →</span></a>
     <a class="r" href="#cell-monitor"><span class="yr mono">2025–26</span><span class="t"><b>UAV Cell-Monitoring PCB</b><span>Six BQ76952 monitors covering six 12-cell (48 V) packs, reporting cell voltage and temperature to a Raspberry Pi over I²C.</span></span><span class="k">PCB design · SUAV</span><span class="go">Read →</span></a>
+    <a class="r" href="#leaderboard"><span class="yr mono">2026</span><span class="t"><b>Club Leaderboard Prototype</b><span>First version of the club's leaderboard: a serverless scoring API and SQL database with a secure exec login.</span></span><span class="k">Web · Jade Tile</span><span class="go">Read →</span></a>
     <div class="r"><span class="yr mono">2025–now</span><span class="t"><b>AUV Temperature Sensing</b><span>Sensor selection and placement across ESCs, battery rails and hull, plus motor/ESC thrust-current bench tests to set safe operating regions.</span></span><span class="k">Thermal · AUV</span><span class="go mono">Ongoing</span></div>
     <div class="r"><span class="yr mono">2025–26</span><span class="t"><b>RC Trainer Integration</b><span>Wired the flight controller, GPS, ESCs, servos and receiver, then used ArduPilot to debug servo response and harness faults before first flight.</span></span><span class="k">Avionics · SUAV</span><span class="go mono"></span></div>
-    <div class="r"><span class="yr mono">2026</span><span class="t"><b>Club Leaderboard Site</b><span>Leaderboard with an executive login for score entry and an SQL database on Cloudflare.</span></span><span class="k">Web · Jade Tile</span><span class="go mono"></span></div>
-    <div class="r"><span class="yr mono">2025</span><span class="t"><b>Line-Following Robot</b><span>Pi Pico robot with IR line sensing, ultrasonic obstacle avoidance and servo payload pickup, in Python.</span></span><span class="k">Embedded · Course</span><span class="go mono"></span></div>
+    <div class="r"><span class="yr mono">2025</span><span class="t"><b>Line-Following Robot</b><span>Pi Pico robot with IR line sensing, ultrasonic obstacle avoidance and servo payload pickup, in Python.</span></span><span class="k">Embedded · Robotics</span><span class="go mono"></span></div>
   </div>
 </div></section>
 
@@ -213,20 +224,24 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
 
 <section class="sec" id="experience" style="padding-top:0"><div class="wrap">
   <div class="sh"><h2>Experience</h2><p>Research, two design teams and club leadership.</p></div>
+  <h3 class="grp mono">Research</h3>
   <div class="tl">
     <div class="r"><div class="when mono">May – Aug 2026</div><div><h3>Undergraduate Summer Research Intern</h3><div class="org">Dalton Lab, University of Calgary</div><ul>
       <li>Built an automated micro-droplet dispensing system for coating microneedle arrays, replacing manual pipetting; integrated a Raspberry Pi, motion board and XYZ stepper stage with firmware achieving 25 µm (XY) and 5 µm (Z) steps.</li>
       <li>Resolved droplet inconsistency, nozzle clogging and timing issues through iterative bench testing; designed a new array fixture and prototyped automated developer immersion as an alternative to pneumatic dispensing.</li>
       <li>Characterized coating consistency with cleanroom equipment and a scanning electron microscope; ran 5+ cyclic voltammetry experiments in PSTrace.</li></ul></div></div>
+  </div>
+  <h3 class="grp mono">Design teams &amp; leadership</h3>
+  <div class="tl">
+    <div class="r"><div class="when mono">Sept 2026 – now</div><div><h3>VP External</h3><div class="org">Jade Tile Mahjong Club</div><ul>
+      <li>Lead sponsorship outreach and partner follow-ups, contributing to 8 secured sponsors.</li>
+      <li>Built the initial leaderboard prototype for the club's website (Cloudflare Workers + D1) with a secure exec login.</li></ul></div></div>
     <div class="r"><div class="when mono">Sept 2025 – now</div><div><h3>Electrical Team Member</h3><div class="org">Schulich Unmanned Aerial Vehicles (SUAV)</div><ul>
       <li>Integrated and debugged avionics on an RC trainer aircraft before first flight.</li>
       <li>Supported component evaluation, schematic capture, layout and routing on the team's battery cell-monitoring PCB.</li></ul></div></div>
     <div class="r"><div class="when mono">May 2025 – now</div><div><h3>Electrical Propulsion Team Member</h3><div class="org">Autonomous Underwater Vehicles (AUV)</div><ul>
       <li>Bench-tested motor/ESC pairings for thrust-current performance to define safe operating regions.</li>
       <li>Designed the thermal monitoring approach across ESCs, battery rails and hull; selected connectors and mapped power distribution with the mechanical and software subteams.</li></ul></div></div>
-    <div class="r"><div class="when mono">Sept 2026 – now</div><div><h3>VP External</h3><div class="org">Jade Tile Mahjong Club</div><ul>
-      <li>Lead sponsorship outreach and partner follow-ups, contributing to 8 secured sponsors.</li>
-      <li>Built the club's leaderboard website with an executive login and Cloudflare-hosted SQL database.</li></ul></div></div>
   </div>
 </div></section>
 
@@ -314,7 +329,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
       <p><b>Next steps:</b> level the vacuum chuck and verify depth across the array, calibrate dwell time and depth to tune absolute tip height, and validate on more arrays and needle geometries.</p>
     </section>
     <section data-t="Project media"><h2>Project media</h2><div class="gal" data-gal="mp"></div></section>
-    <div class="pn"><a href="#cell-monitor"><small>Previous</small>UAV Cell-Monitoring PCB</a><a href="#rc-car"><small>Next</small>Wireless RC Car</a></div>
+    <div class="pn"><a href="#leaderboard"><small>Previous</small>Club Leaderboard Prototype</a><a href="#rc-car"><small>Next</small>Wireless RC Car</a></div>
   </div>
   </div>
 </div></article>
@@ -328,18 +343,18 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
     <div class="tags"><span class="tag">ESP32</span><span class="tag">ESP-IDF</span><span class="tag">LM2596</span><span class="tag">KiCad</span><span class="tag">LC oscillator</span><span class="tag">HC-SR04</span><span class="tag">Cytron MD10C</span></div></div>
   </div>
   <button class="hero-img" data-g="rc" data-i="0"><img src="img/rc-final.jpg" alt="Final RC car integration"></button>
-  <div class="pstrip mono"><span>Project / 02</span><span>ENEL 300 · Feb – Apr 2026</span></div>
+  <div class="pstrip mono"><span>Project / 02</span><span>5-person team · Feb – Apr 2026</span></div>
   <div class="facts"><div><b>7.4 → 5 V</b><span>LiPo to regulated rail</span></div><div><b>20 Hz</b><span>Control update rate</span></div><div><b>500 ms</b><span>Motor failsafe timeout</span></div><div><b>$86.84</b><span>Total bill of materials</span></div></div>
   <div class="pbody">
   <aside class="idx"></aside>
   <div>
     <section data-t="Overview"><h2>Overview</h2>
-      <p>For ENEL 300 our 5-person team built an RC car that had to drive wirelessly, report distance to obstacles and detect metal plates on a course. I led the electrical and firmware work and managed the team's budget, timeline and risk.</p>
+      <p>Our 5-person team built an RC car that had to drive wirelessly, report distance to obstacles and detect metal plates on a track. I led the electrical and firmware work and managed the team's budget, timeline and risk.</p>
       <p>The final car runs everything from one ESP32 that hosts its own Wi-Fi access point and a browser-based joystick interface, so any phone becomes the controller. A custom PCB handles power regulation and the metal detector; the drive motor runs off its own battery and an external driver.</p>
       <p class="mute">Team: Nour Issa, Jonathan Eng, Noura Mirzaei, Tolu Olasoji and Kailyn Chau.</p>
     </section>
     <section data-t="Requirements"><h2>Requirements</h2>
-      <ul><li>Wireless driving and steering with no tether.</li><li>Live distance sensing shown to the driver.</li><li>Metal detection while driving over the course.</li><li>Self-contained battery power and a custom PCB.</li><li>A chassis that climbs the course ramp without failing.</li></ul>
+      <ul><li>Wireless driving and steering with no tether.</li><li>Live distance sensing shown to the driver.</li><li>Metal detection while driving over the track.</li><li>Self-contained battery power and a custom PCB.</li><li>A chassis that climbs the track's ramp without failing.</li></ul>
     </section>
     <section data-t="My contribution"><h2>My contribution</h2>
       <ul><li>Led electrical and firmware for the team and owned the budget, timeline and risk plan.</li>
@@ -369,7 +384,7 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
       <p>Commercial sensors were over budget, and a 555-timer detector buzzed continuously, so we built an LC oscillator that reacts to field disturbance from nearby metal. We wound several copper coils with different turn counts and wire gauges to find the most sensitive one, then moved the circuit onto the PCB with the coil mounted under the chassis.</p>
     </section>
     <section data-t="Status and results"><h2>Status and results</h2>
-      <p>The final car met the course requirements: wireless control from a browser, live distance readout, consistent metal detection and stable power with the motor isolated from the logic. The chassis went through several print iterations (PETG gears after the first ones sheared, TPU tires for grip on the ramp, a shorter and thicker frame).</p>
+      <p>The final car met all its requirements: wireless control from a browser, live distance readout, consistent metal detection and stable power with the motor isolated from the logic. The chassis went through several print iterations (PETG gears after the first ones sheared, TPU tires for grip on the ramp, a shorter and thicker frame).</p>
       <div class="note">What I'd do differently: size high-current traces from measured motor current before layout, and test wireless control in a crowded RF environment. On competition day the interface lagged in ways it never had in testing.</div>
     </section>
     <section data-t="Project media"><h2>Project media</h2><div class="gal" data-gal="rc"></div></section>
@@ -425,7 +440,63 @@ table.spec{border-collapse:collapse;width:100%;font-size:15px;background:var(--c
       <p>The board is designed and assembled, giving the team a scalable path for collecting voltage and temperature telemetry. Public documentation is limited to non-sensitive design context, so measured performance isn't published here.</p>
     </section>
     <section data-t="Project media"><h2>Project media</h2><div class="gal" data-gal="cm"></div></section>
-    <div class="pn"><a href="#rc-car"><small>Previous</small>Wireless RC Car</a><a href="#microprinter"><small>Next</small>Microneedle Passivation</a></div>
+    <div class="pn"><a href="#rc-car"><small>Previous</small>Wireless RC Car</a><a href="#leaderboard"><small>Next</small>Club Leaderboard Prototype</a></div>
+  </div>
+  </div>
+</div></article>
+<!-- ================= LEADERBOARD ================= -->
+<article data-view="leaderboard" hidden><div class="wrap">
+  <a class="crumb" href="#projects">← All projects</a>
+  <div class="phead">
+    <div><div class="k mono">Web · Prototype</div><h1>Club Leaderboard Prototype</h1></div>
+    <div><p class="lead">The first working version of the Jade Tile Mahjong Club's leaderboard: a serverless API and SQL database that execs enter rounds into and members check from their phones.</p>
+    <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">D1 (SQLite)</span><span class="tag">JavaScript</span><span class="tag">Web Crypto</span><span class="tag">HTML/CSS</span></div></div>
+  </div>
+  <div class="lbhero">
+    <div class="flow">
+      <div><b>Exec login</b><span>Password, signed session</span></div><i>→</i>
+      <div><b>Round entry</b><span>Scores per table</span></div><i>→</i>
+      <div><b>D1 database</b><span>Rounds are the only truth</span></div><i>→</i>
+      <div><b>API</b><span>Top 5 cut in SQL</span></div><i>→</i>
+      <div><b>Public board</b><span>Advanced + Beginner tabs</span></div>
+    </div>
+    <a class="ul lblink" href="https://jadetile.app/">The club's site today: jadetile.app ↗</a>
+  </div>
+  <div class="pstrip mono"><span>Project / 04</span><span>Jade Tile Mahjong Club · Oct 2026</span></div>
+  <div class="facts"><div><b>2 boards</b><span>Advanced and Beginner seasons</span></div><div><b>Top 5</b><span>Only rows that leave the database</span></div><div><b>~1,400</b><span>Lines: API, board and exec page</span></div><div><b>$0</b><span>Runs on Cloudflare free tiers</span></div></div>
+  <div class="pbody">
+  <aside class="idx"></aside>
+  <div>
+    <section data-t="Overview"><h2>Overview</h2>
+      <p>The club needed live standings for its mahjong nights, so I built the initial leaderboard prototype. I wrote it as a self-contained section (one stylesheet, one script and a single &lt;div&gt;) so it could drop into a bigger club site later without a rewrite.</p>
+      <p>The club's full site at <a class="ul" href="https://jadetile.app/">jadetile.app</a> has since grown well beyond it. My part was the prototype's core mechanism: the database, the API, the public board and the exec score entry page.</p>
+    </section>
+    <section data-t="How it works"><h2>How it works</h2>
+      <ul><li><b>Totals are never stored.</b> A player's score is the sum of their round entries, so undoing a mistake is a single delete and the board can't drift out of sync.</li>
+      <li><b>Wins are derived too.</b> A win is a round where the player scored highest at their table, calculated from the same rows instead of a separate counter.</li>
+      <li><b>Two separate seasons.</b> Advanced and Beginner boards run side by side as tabs. Moving a player up starts them at zero, since beginner points don't mean much at the harder table.</li>
+      <li><b>Privacy by query.</b> The public API only ever returns the top 5. The cut happens in SQL, so lower scores never leave the database. Members can still find their own rank by picking their name, which is saved only in their browser.</li></ul>
+    </section>
+    <section data-t="Exec login"><h2>Exec login</h2>
+      <p>Only execs can enter scores. The login checks the password with a constant-time comparison, issues HMAC-signed session tokens through the Web Crypto API, and blocks repeated failed attempts with a per-IP throttle stored in the database.</p>
+    </section>
+    <section data-t="Where it went"><h2>Where it went</h2>
+      <p>The club has since built <a class="ul" href="https://jadetile.app/">jadetile.app</a> well past this prototype. The live site now adds:</p>
+      <ul><li>Member sign-in, so players can see their own position beyond the public top five.</li>
+      <li>Player profiles with stats and hand history.</li>
+      <li>Table codes from execs, with players recording each hand at their table and an exec reviewing it before it counts.</li>
+      <li>Competitive and Casual tables, club event results, and monthly prizes for the top Competitive scorers.</li></ul>
+      <p class="mute">Those features were built by the club after my prototype; the sections above describe only my part.</p>
+    </section>
+    <section data-t="Stack"><h2>Stack</h2>
+      <table class="spec"><tbody>
+        <tr><td>Backend</td><td>Cloudflare Workers (JavaScript API and auth)</td></tr>
+        <tr><td>Database</td><td>Cloudflare D1 (SQLite): players, rounds, login attempts</td></tr>
+        <tr><td>Front end</td><td>Plain HTML, CSS and JavaScript; no framework, no build step</td></tr>
+        <tr><td>Hosting cost</td><td>Free tier</td></tr>
+      </tbody></table>
+    </section>
+    <div class="pn"><a href="#cell-monitor"><small>Previous</small>UAV Cell-Monitoring PCB</a><a href="#microprinter"><small>Next</small>Microneedle Passivation</a></div>
   </div>
   </div>
 </div></article>
@@ -452,7 +523,7 @@ const G={
   rc:[["rc-final","Final integration: PCB, ESP32, motor driver and servo on the chassis",0],["rc-canopy","Final car with the repurposed canopy",0],["rc-ui","Browser control interface with throttle and steering joysticks",1],["rc-pcb-3d","Final PCB, 3D view",1],["rc-pcb-route","Final PCB routing",1],["rc-sch","Final PCB schematic",1],["rc-pcb-v1","First PCB iteration with the discrete H-bridge",1],["rc-metal","First metal detector prototype with hand-wound coil",0],["rc-block","Software block diagram",1],["rc-chassis","3D-printed chassis with steering servo",0],["rc-wheels","Wheel CAD for TPU printing",1]],
   cm:[["cmb-3d","3D render of the full board: six monitor channels around the host interface",1],["cmb-sch","Schematic of one BQ76952 monitor channel",1],["uav-board","Assembled board",0]]
 };
-const views=["home","microprinter","rc-car","cell-monitor"];
+const views=["home","microprinter","rc-car","cell-monitor","leaderboard"];
 for(const [k,list] of Object.entries(G)){
   const el=document.querySelector(`[data-gal="${k}"]`);
   if(el) el.innerHTML=list.map((g,i)=>`<figure><button data-g="${k}" data-i="${i}" aria-label="Open image: ${g[1]}"><img class="${g[2]?'fit':''}" src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"></button><figcaption>${g[1]}</figcaption></figure>`).join('');
